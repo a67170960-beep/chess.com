@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#0b0e14">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ChessBot"
+        android:textColor="#7aa2f7"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:paddingBottom="12dp"/>
+
+    <Button
+        android:id="@+id/btnCalibrate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. Калибровка доски"
+        android:backgroundTint="#7aa2f7"
+        android:textColor="#0b0e14"/>
+
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="2. Старт"
+        android:backgroundTint="#9ece6a"
+        android:textColor="#0b0e14"/>
+
+    <Button
+        android:id="@+id/btnStop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Стоп"
+        android:backgroundTint="#f7768e"
+        android:textColor="#0b0e14"/>
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Готов"
+        android:textColor="#d7dae0"
+        android:textSize="14sp"/>
+
+    <TextView
+        android:id="@+id/tvMove"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Ход: —"
+        android:textColor="#9ece6a"
+        android:textSize="18sp"
+        android:textStyle="bold"/>
+</LinearLayout>
