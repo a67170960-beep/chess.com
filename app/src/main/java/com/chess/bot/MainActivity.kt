@@ -14,6 +14,7 @@ class MainActivity : AppCompatActivity() {
     private var matcher: TemplateMatcher? = null
     private var splitter = BoardSplitter()
     private var extractor = TemplateExtractor()
+    private var botLoop: BotLoop? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,22 +43,21 @@ class MainActivity : AppCompatActivity() {
         }
 
         btnStart.setOnClickListener {
-            tvStatus.text = "Старт"
             val m = matcher
             if (m == null) { tvStatus.text = "Сначала калибровка"; return@setOnClickListener }
-            Thread {
-                try {
-                    stockfish = StockfishEngine(this)
-                    stockfish.start()
-                    val move = stockfish.getBestMove("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
-                    runOnUiThread { tvMove.text = "Ход: $move"; tvStatus.text = "Готово" }
-                } catch (e: Exception) {
-                    runOnUiThread { tvStatus.text = "Ошибка: ${e.message}" }
-                }
-            }.start()
+            tvStatus.text = "Старт"
+            stockfish = StockfishEngine(this)
+            stockfish.start()
+            botLoop = BotLoop(
+                splitter, m, stockfish,
+                capture = { ScreenCaptureService.instance?.capture() },
+                tap = { x, y -> ChessAccessibilityService.instance?.tap(x, y) }
+            )
+            botLoop?.start()
         }
 
         btnStop.setOnClickListener {
+            botLoop?.stop()
             stockfish.stop()
             tvStatus.text = "Остановлено"
         }

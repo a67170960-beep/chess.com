@@ -16,14 +16,16 @@ class ScreenCaptureService : Service() {
     private var mediaProjection: MediaProjection? = null
     private var virtualDisplay: VirtualDisplay? = null
     private var imageReader: ImageReader? = null
+    private var resultCode: Int = 0
+    private var resultData: Intent? = null
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val resultCode = intent?.getIntExtra("resultCode", 0) ?: 0
-        val data = intent?.getParcelableExtra<Intent>("data") ?: return START_NOT_STICKY
+        resultCode = intent?.getIntExtra("resultCode", 0) ?: 0
+        resultData = intent?.getParcelableExtra("data") ?: return START_NOT_STICKY
         val mpm = getSystemService(MediaProjectionManager::class.java)
-        mediaProjection = mpm.getMediaProjection(resultCode, data)
+        mediaProjection = mpm.getMediaProjection(resultCode, resultData)
         val metrics = resources.displayMetrics
         imageReader = ImageReader.newInstance(metrics.widthPixels, metrics.heightPixels, PixelFormat.RGBA_8888, 2)
         virtualDisplay = mediaProjection?.createVirtualDisplay(
@@ -45,5 +47,9 @@ class ScreenCaptureService : Service() {
         bmp.copyPixelsFromBuffer(buffer)
         image.close()
         return Bitmap.createBitmap(bmp, 0, 0, image.width, image.height)
+    }
+
+    companion object {
+        var instance: ScreenCaptureService? = null
     }
 }
