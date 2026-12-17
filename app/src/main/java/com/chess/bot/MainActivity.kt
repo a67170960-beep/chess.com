@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import java.io.File
 
 class MainActivity : AppCompatActivity() {
     private lateinit var stockfish: StockfishEngine
@@ -31,23 +30,12 @@ class MainActivity : AppCompatActivity() {
 
         btnCalibrate.setOnClickListener {
             try {
-                val dir = filesDir
-                val f = File(dir, "board.png")
-                tvStatus.text = "Путь: ${f.absolutePath}\nСуществует: ${f.exists()}"
-                if (!f.exists()) {
-                    tvStatus.text += "\nФайл не найден. Положи board.png в filesDir"
-                    return@setOnClickListener
-                }
-                val bmp: Bitmap = BitmapFactory.decodeFile(f.absolutePath)
-                if (bmp == null) {
-                    tvStatus.text += "\nНе удалось декодировать"
-                    return@setOnClickListener
-                }
+                val bmp: Bitmap = assets.open("board.png").use { BitmapFactory.decodeStream(it) }
                 val board = splitter.findBoard(bmp)
                 val cells = splitter.cutCells(bmp, board)
                 val tpls = extractor.extract(cells)
                 matcher = TemplateMatcher(tpls)
-                tvStatus.text += "\nШаблонов: ${tpls.size}, размер доски: ${board.size}"
+                tvStatus.text = "Шаблонов: ${tpls.size}, доска: ${board.size}"
             } catch (e: Exception) {
                 tvStatus.text = "Ошибка: ${e.message}"
             }
