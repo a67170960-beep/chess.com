@@ -13,7 +13,6 @@ class TemplateMatcher(private val templates: Map<String, Bitmap>) {
             val s = diff(cell, tpl)
             if (s < bestScore) { bestScore = s; best = name }
         }
-        // если слишком большое отличие — пустая клетка
         return if (bestScore > 55.0) "" else best
     }
 

@@ -15,6 +15,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var matcher: TemplateMatcher
     private lateinit var splitter: BoardSplitter
     private lateinit var extractor: TemplateExtractor
+    private lateinit var captureService: ScreenCaptureService
+    private lateinit var botLoop: BotLoop
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,44 +36,32 @@ class MainActivity : AppCompatActivity() {
 
         btnCalibrate.setOnClickListener {
             tvStatus.text = "Загрузка шаблонов..."
-            loadTemplatesFromFile(tvStatus)
+            val f = File("/storage/emulated/0/Download/board.png")
+            if (!f.exists()) { tvStatus.text = "board.png не найден"; return@setOnClickListener }
+            val bmp = BitmapFactory.decodeFile(f.absolutePath)
+            val board = splitter.findBoard(bmp)
+            val cells = splitter.cutCells(bmp, board)
+            val tpls = extractor.extract(cells)
+            matcher = TemplateMatcher(tpls)
+            tvStatus.text = "Шаблоны загружены: ${tpls.size} фигур"
         }
 
         btnStart.setOnClickListener {
             tvStatus.text = "Старт"
-            Thread {
-                try {
-                    stockfish = StockfishEngine(this)
-                    stockfish.start()
-                    val move = stockfish.getBestMove("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
-                    runOnUiThread { tvMove.text = "Ход: $move"; tvStatus.text = "Готово" }
-                } catch (e: Exception) {
-                    runOnUiThread { tvStatus.text = "Ошибка: ${e.message}" }
-                }
-            }.start()
+            stockfish = StockfishEngine(this)
+            stockfish.start()
+            botLoop = BotLoop(
+                splitter, matcher, stockfish,
+                capture = { captureService.capture() },
+                tap = { x, y -> ChessAccessibilityService.instance?.tap(x, y) }
+            )
+            botLoop.start()
         }
 
         btnStop.setOnClickListener {
+            botLoop.stop()
             stockfish.stop()
             tvStatus.text = "Остановлено"
         }
-    }
-
-    private fun loadTemplatesFromFile(tvStatus: TextView) {
-        // берём board.png из Download
-        val f = File("/sdcard/Download/board.png")
-        if (!f.exists()) {
-            tvStatus.text = "board.png не найден в Download"
-            return
-        }
-        val bmp = BitmapFactory.decodeFile(f.absolutePath)
-        val board = splitter.findBoard(bmp) ?: run {
-            tvStatus.text = "Доска не найдена"
-            return
-        }
-        val cells = splitter.cutCells(bmp, board)
-        val tpls = extractor.extract(cells)
-        matcher = TemplateMatcher(tpls)
-        tvStatus.text = "Шаблоны загружены: ${tpls.size} фигур"
     }
 }

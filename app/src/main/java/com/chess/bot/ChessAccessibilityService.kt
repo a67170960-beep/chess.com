@@ -10,16 +10,14 @@ class ChessAccessibilityService : AccessibilityService() {
         super.onServiceConnected()
         instance = this
     }
-
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
-
     override fun onInterrupt() {}
 
     fun tap(x: Float, y: Float) {
         val path = Path()
         path.moveTo(x, y)
         val gesture = GestureDescription.Builder()
-            .addStroke(GestureDescription.StrokeDescription(path, 0, 100))
+            .addStroke(GestureDescription.StrokeDescription(path, 0, 80))
             .build()
         dispatchGesture(gesture, null, null)
     }
