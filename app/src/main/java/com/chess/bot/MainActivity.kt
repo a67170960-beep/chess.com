@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import java.io.File
 
 class MainActivity : AppCompatActivity() {
     private lateinit var stockfish: StockfishEngine
@@ -24,7 +25,7 @@ class MainActivity : AppCompatActivity() {
         startActivityForResult(mpm.createScreenCaptureIntent(), 1001)
 
         btnCalibrate.setOnClickListener {
-            tvStatus.text = "Калибровка: тапни 64 клетки"
+            tvStatus.text = "Калибровка: тапни 64 клетки (A8→H1)"
         }
 
         btnStart.setOnClickListener {
@@ -43,6 +44,7 @@ class MainActivity : AppCompatActivity() {
             try {
                 stockfish = StockfishEngine(this)
                 stockfish.start()
+                // тест: начальная позиция
                 val move = stockfish.getBestMove("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1")
                 runOnUiThread {
                     tvMove.text = "Ход: $move"

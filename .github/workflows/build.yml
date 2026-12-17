@@ -22,7 +22,6 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          ls $ANDROID_SDK_ROOT/cmdline-tools || true
           yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
           $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" || true
 
@@ -31,6 +30,14 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-8.7-bin.zip
           unzip -q gradle-8.7-bin.zip -d $RUNNER_TEMP
           echo "$RUNNER_TEMP/gradle-8.7/bin" >> $GITHUB_PATH
+
+      - name: Download Stockfish arm64
+        run: |
+          mkdir -p app/src/main/assets
+          curl -fL -o app/src/main/assets/stockfish "https://github.com/official-stockfish/Stockfish/releases/download/sf_17/stockfish-android-armv8.tar"
+          tar -xf app/src/main/assets/stockfish -C app/src/main/assets/
+          find app/src/main/assets -type f -name "stockfish*" -exec chmod +x {} \;
+          ls -la app/src/main/assets/
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
