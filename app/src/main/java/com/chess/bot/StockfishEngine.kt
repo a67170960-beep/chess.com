@@ -21,12 +21,8 @@ class StockfishEngine(private val context: Context) {
         process = ProcessBuilder(bin.absolutePath).start()
         reader = BufferedReader(InputStreamReader(process!!.inputStream))
         writer = OutputStreamWriter(process!!.outputStream)
-        writer?.write("uci\n")
-        writer?.flush()
-        waitFor("uciok")
-        writer?.write("isready\n")
-        writer?.flush()
-        waitFor("readyok")
+        writer?.write("uci\n"); writer?.flush(); waitFor("uciok")
+        writer?.write("isready\n"); writer?.flush(); waitFor("readyok")
     }
 
     fun getBestMove(fen: String, timeMs: Int = 1000): String? {
@@ -46,8 +42,6 @@ class StockfishEngine(private val context: Context) {
     }
 
     fun stop() {
-        writer?.write("quit\n")
-        writer?.flush()
-        process?.destroy()
+        writer?.write("quit\n"); writer?.flush(); process?.destroy()
     }
 }
