@@ -70,11 +70,11 @@ plugins {
 }
 
 android {
-    namespace = "com.void.chessbot"
+    namespace = "com.chess.bot"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.void.chessbot"
+        applicationId = "com.chess.bot"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
@@ -238,7 +238,7 @@ cat << 'XML' > app/src/main/res/values/themes.xml
 XML
 
 cat << 'KT' > app/src/main/java/com/void/chessbot/BoardOverlayView.kt
-package com.void.chessbot
+package com.chess.bot
 
 import android.content.Context
 import android.graphics.Canvas
@@ -280,7 +280,7 @@ class BoardOverlayView(context: Context) : View(context) {
 KT
 
 cat << 'KT' > app/src/main/java/com/void/chessbot/ChessAccessibilityService.kt
-package com.void.chessbot
+package com.chess.bot
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
@@ -313,7 +313,7 @@ class ChessAccessibilityService : AccessibilityService() {
 KT
 
 cat << 'KT' > app/src/main/java/com/void/chessbot/ScreenCaptureService.kt
-package com.void.chessbot
+package com.chess.bot
 
 import android.app.Service
 import android.content.Intent
@@ -365,7 +365,7 @@ class ScreenCaptureService : Service() {
 KT
 
 cat << 'KT' > app/src/main/java/com/void/chessbot/StockfishEngine.kt
-package com.void.chessbot
+package com.chess.bot
 
 import android.content.Context
 import java.io.BufferedReader
@@ -421,7 +421,7 @@ class StockfishEngine(private val context: Context) {
 KT
 
 cat << 'KT' > app/src/main/java/com/void/chessbot/MainActivity.kt
-package com.void.chessbot
+package com.chess.bot
 
 import android.content.Intent
 import android.media.projection.MediaProjectionManager

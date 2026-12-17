@@ -1,4 +1,4 @@
-package com.void.chessbot
+package com.chess.bot
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription

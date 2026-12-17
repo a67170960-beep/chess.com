@@ -1,4 +1,4 @@
-package com.void.chessbot
+package com.chess.bot
 
 import android.app.Service
 import android.content.Intent

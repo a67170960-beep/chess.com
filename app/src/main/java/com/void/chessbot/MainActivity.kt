@@ -1,4 +1,4 @@
-package com.void.chessbot
+package com.chess.bot
 
 import android.content.Intent
 import android.media.projection.MediaProjectionManager

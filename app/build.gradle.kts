@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.void.chessbot"
+    namespace = "com.chess.bot"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.void.chessbot"
+        applicationId = "com.chess.bot"
         minSdk = 26
         targetSdk = 34
         versionCode = 1
