@@ -15,6 +15,8 @@ class MainActivity : AppCompatActivity() {
     private var splitter = BoardSplitter()
     private var extractor = TemplateExtractor()
     private var botLoop: BotLoop? = null
+    private var projectionResultCode: Int = 0
+    private var projectionData: Intent? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +47,13 @@ class MainActivity : AppCompatActivity() {
         btnStart.setOnClickListener {
             val m = matcher
             if (m == null) { tvStatus.text = "Сначала калибровка"; return@setOnClickListener }
-            tvStatus.text = "Старт"
+            val data = projectionData
+            if (data == null) { tvStatus.text = "Нет разрешения на экран"; return@setOnClickListener }
+            val svc = Intent(this, ScreenCaptureService::class.java).apply {
+                putExtra("resultCode", projectionResultCode)
+                putExtra("data", data)
+            }
+            startService(svc)
             stockfish = StockfishEngine(this)
             stockfish.start()
             botLoop = BotLoop(
@@ -54,12 +62,21 @@ class MainActivity : AppCompatActivity() {
                 tap = { x, y -> ChessAccessibilityService.instance?.tap(x, y) }
             )
             botLoop?.start()
+            tvStatus.text = "Старт"
         }
 
         btnStop.setOnClickListener {
             botLoop?.stop()
             stockfish.stop()
             tvStatus.text = "Остановлено"
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1001) {
+            projectionResultCode = resultCode
+            projectionData = data
         }
     }
 }
